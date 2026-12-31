@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CSV Clinic</title><link href="style.css" rel="stylesheet">
+ <header><b>◩　ZIONCROSS</b><span>本地运行　●</span></header>
+ <h1>CSV Clinic</h1><p>检查缺失值、重复记录和列数异常，导出清理后的 CSV。</p>
+ <section><div class=bar><input type=file id=file accept=".csv,text/csv" aria-label="导入 CSV"><button id=sample>恢复示例</button></div>
+<textarea id=src rows=7 aria-label="CSV 文本"></textarea>
+<div class=bar><button id=run>检查数据</button><label><input type=checkbox checked id=trim>去首尾空格</label><label><input type=checkbox checked id=dedup>去除重复行</label><button id=save>导出 CSV</button></div></section>
+<section><strong id=summary role=status></strong><div id=out></div></section>
+ <script src="core.js"></script><script src="ui.js"></script></html>

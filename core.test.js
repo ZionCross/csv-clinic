@@ -1,0 +1,8 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const core=require('./core')
+test('quoted multiline',()=>assert.deepEqual(core.parse('a,b\r\n"1,2","x\ny"')[1],['1,2','x\ny']))
+test('escape round trip',()=>assert.equal(core.parse(core.audit('a\n"a""b"').csv)[1][0],'a"b'))
+test('bad width',()=>assert.deepEqual(core.audit('a,b\n1').bad,[2]))
+test('dedup after trim',()=>assert.equal(core.audit('a\nx\n x').kept,1))
+test('unclosed',()=>assert.throws(()=>core.parse('"a')))
